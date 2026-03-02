@@ -1,0 +1,230 @@
+:root {
+    /* Colors derived from your Logo */
+    --vip-blue: #2A5EBE;
+    --vip-red: #EA383D;
+    --text-dark: #333333;
+    --bg-light: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e0e0e0; /* अगर इमेज लोड न हो तो यह रंग दिखेगा */
+    
+    /* यहाँ ध्यान दें: अपनी इमेज का सही नाम ही डालें */
+    background-image: url('background.jpg.jpg'); 
+    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* मैंने 0.85 की जगह 0.5 कर दिया है ताकि बैकग्राउंड इमेज ज्यादा साफ़ दिखे */
+    background-color: rgba(255, 255, 255, 0.85); 
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 2; 
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    background: var(--bg-light);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    max-width: 650px;
+    width: 90%;
+    text-align: center;
+}
+
+.logo-container {
+    margin-bottom: 25px;
+}
+
+.logo {
+    max-width: 250px;
+    height: auto;
+}
+
+h1 {
+    color: var(--vip-blue);
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.message {
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.contact-info {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--vip-red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-info p {
+    margin-bottom: 8px;
+    color: var(--text-dark);
+    font-size: 15px;
+}
+
+.btn {
+    background-color: var(--vip-blue);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+    margin-top: 15px;
+}
+
+.btn:hover {
+    background-color: var(--vip-red);
+    transform: translateY(-2px);
+}
+
+footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #666;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.managed-by {
+    margin-bottom: 5px;
+    font-size: 11px;
+}
+
+/* Different color for Rawna-DSTC */
+.agency-link {
+    color: var(--vip-red);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.agency-link:hover {
+    text-decoration: underline;
+}
+
+/* --- Pop-up Modal Styles --- */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Black with opacity */
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    animation: modalFadeIn 0.3s ease-out forwards;
+    text-align: left;
+}
+
+@keyframes modalFadeIn {
+    from {opacity: 0; transform: translateY(-30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.close-btn {
+    color: #999;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: var(--vip-red);
+}
+
+.modal-content h2 {
+    color: var(--vip-blue);
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--vip-blue);
+    box-shadow: 0 0 5px rgba(42, 94, 190, 0.2);
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 10px;
+}
